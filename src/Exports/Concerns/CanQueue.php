@@ -31,7 +31,7 @@ trait CanQueue
         $this->headings = $this->getHeadings();
 
         $this->filename = $this->getFilename();
-        $this->writerType = $this->getWriterType();
+        $this->withWriterType($this->getWriterType());
         $this->columnFormats = $this->getColumnFormats();
         $this->columnWidths = $this->getColumnWidths();
         $this->livewireClass = $this->getLivewireClass();

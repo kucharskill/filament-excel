@@ -7,25 +7,28 @@ use Maatwebsite\Excel\Excel;
 
 trait WithWriterType
 {
-    protected Closure|string|null $writerType = null;
+    protected ?string $writerType = null;
+
+    protected ?Closure $writerTypeCallback = null;
 
     public function withWriterType(Closure|string|null $writerType = null): static
     {
-        $this->writerType = $writerType;
+        $this->writerType = is_string($writerType) ? $writerType : null;
+        $this->writerTypeCallback = $writerType instanceof Closure ? $writerType : null;
 
         return $this;
     }
 
     protected function getWriterType(): ?string
     {
-        return $this->evaluate($this->writerType) ?? Excel::XLSX;
+        return $this->evaluate($this->writerTypeCallback) ?? $this->writerType ?? Excel::XLSX;
     }
 
     protected function resolveWriterType(): void
     {
         if ($writerType = data_get($this->formData, 'writer_type')) {
-            if ($this->writerType instanceof Closure) {
-                $writerType = $this->evaluate($this->writerType, ['writerType' => $writerType]);
+            if ($this->writerTypeCallback !== null) {
+                $writerType = $this->evaluate($this->writerTypeCallback, ['writerType' => $writerType]);
             }
 
             $this->withWriterType($writerType);

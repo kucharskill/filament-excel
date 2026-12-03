@@ -7,7 +7,10 @@ use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Concerns\EvaluatesClosures;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Str;
 use Livewire\Component;
 use Maatwebsite\Excel\Concerns\Exportable;
@@ -250,10 +253,7 @@ class ExcelExport implements FromQuery, HasHeadings, HasMapping, ShouldAutoSize,
             ->send();
     }
 
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\Relation|\Illuminate\Database\Query\Builder|mixed|null
-     */
-    public function query()
+    public function query(): Builder|EloquentBuilder|Relation
     {
         $query = $this->getQuery();
 

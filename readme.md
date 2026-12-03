@@ -26,6 +26,19 @@ Easily configure your Excel exports in Filament via a bulk or page action.
 
 ## Installation
 
+### Filament 3 with Laravel Excel 4
+
+This branch supports Laravel Excel 4 while keeping Filament 3. Add the fork as a Composer repository and require the compatibility branch in your application:
+
+```bash
+composer config repositories.filament-excel vcs https://github.com/kucharskill/filament-excel
+composer require 'pxlrbt/filament-excel:dev-filament-3-excel-4' 'maatwebsite/excel:^4.0' --with-all-dependencies
+```
+
+If your export overrides `query()`, match its `Builder|EloquentBuilder|Relation` return type. With Laravel Excel 4, every custom sheet needs an export data source such as `FromQuery` or `FromCollection`.
+
+### Packagist
+
 Install via Composer. This will download the package and [Laravel Excel](https://laravel-excel.com/).
 
 | Plugin Version | Filament Version | PHP Version |
